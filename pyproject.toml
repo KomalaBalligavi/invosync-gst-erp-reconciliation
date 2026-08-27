@@ -1,0 +1,17 @@
+[project]
+name = "invosync-gst-erp-reconciliation"
+version = "1.0.0"
+description = "AI-Powered GST & ERP Invoice Reconciliation Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pyright]
+include = ["backend"]
+extraPaths = ["backend", "backend/app"]
+venvPath = "backend"
+venv = ".venv"
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "backend/tests"]
+pythonpath = ["backend"]
