@@ -166,10 +166,17 @@ Return ONLY a valid JSON object matching this schema:
 }}
 """
 
+            system_instruction = (
+                "You are an expert Indian GST & ERP Invoice Reconciliation Agent. Your task is to analyze GST Portal records "
+                "and ERP AP Register records to pair matching records or isolate unmatched records. Return only a valid "
+                "JSON object matching the requested schema."
+            )
+
             response = client.models.generate_content(
                 model=settings.GEMINI_MODEL,
                 contents=prompt,
                 config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
                     response_mime_type="application/json",
                     temperature=0.1
                 )
@@ -289,7 +296,10 @@ Return ONLY a valid JSON object matching this schema:
             matched_val = Decimal("0.00")
             for r in reconciliation_records:
                 if r.status in (MatchStatus.EXACT_MATCH, MatchStatus.PARTIAL_MATCH):
-                    matched_val += (r.gst_record.total_invoice_value if r.gst_record else r.erp_record.total_invoice_value)
+                    if r.gst_record:
+                        matched_val += r.gst_record.total_invoice_value
+                    elif r.erp_record:
+                        matched_val += r.erp_record.total_invoice_value
 
             discrepancy_val = abs(total_gst_val - total_erp_val)
 

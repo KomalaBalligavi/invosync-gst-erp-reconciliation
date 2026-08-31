@@ -13,6 +13,7 @@ from app.models.config import AIInstructions, MatchingTolerances
 from app.models.reconciliation import MatchMethod, MatchStatus, ReconciliationRecord
 from app.services.ai_review_service import AIReviewService
 from app.services.discrepancy_service import DiscrepancyService
+from app.services.exceptions import GeminiServiceError
 
 logger = logging.getLogger(__name__)
 
@@ -173,14 +174,24 @@ Return JSON in this format:
 }}
 """
 
+            system_instruction = (
+                "You are an expert tax audit AI assistant reconciling unmatched GST Portal invoices with ERP invoice records. "
+                "Evaluate whether any pairs represent the same underlying business invoice transaction. Return only a valid "
+                "JSON object matching the requested schema and follow strict anti-hallucination guidelines."
+            )
+
             response = client.models.generate_content(
                 model=settings.GEMINI_MODEL,
                 contents=prompt,
                 config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
                     response_mime_type="application/json",
                     temperature=0.1
                 )
             )
+
+            if not response or not response.text:
+                raise GeminiServiceError("Empty response received from Gemini API during candidate matching.")
 
             result_data = json.loads(response.text)
             matches_list = result_data.get("matches", [])

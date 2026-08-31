@@ -86,10 +86,17 @@ Return ONLY a valid JSON object matching this schema:
 }}
 """
 
+            system_instruction = (
+                "You are an expert financial and tax data schema mapping agent for Indian GST Portal and ERP invoice records. "
+                "Analyze the source column headers and sample data from the export file and map each source column to the most "
+                "appropriate canonical target field. Return ONLY a valid JSON object matching the requested schema."
+            )
+
             response = client.models.generate_content(
                 model=settings.GEMINI_MODEL,
                 contents=prompt,
                 config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
                     response_mime_type="application/json",
                     temperature=0.1
                 )
