@@ -70,8 +70,8 @@ export default function DiscrepancyModal({ record, onClose }) {
               padding: '1rem',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#38bdf8' }}>GST PORTAL RECORD</span>
-                {gst ? <CheckCircle2 size={14} color="#34d399" /> : <FileQuestion size={14} color="#f87171" />}
+                <span style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--brand-primary)' }}>GST PORTAL RECORD</span>
+                {gst ? <CheckCircle2 size={14} color="var(--status-exact-text)" /> : <FileQuestion size={14} color="var(--status-unmatched-text)" />}
               </div>
               {gst ? (
                 <div style={{ fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
@@ -80,7 +80,7 @@ export default function DiscrepancyModal({ record, onClose }) {
                   <div><strong>Supplier:</strong> {gst.supplier_name || '-'}</div>
                   <div><strong>Date:</strong> <span className="mono">{gst.invoice_date}</span></div>
                   <div><strong>Taxable Value:</strong> <span className="mono">₹{parseFloat(gst.taxable_value).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span></div>
-                  <div><strong>Total Invoice Value:</strong> <strong className="mono" style={{ color: '#38bdf8' }}>₹{parseFloat(gst.total_invoice_value).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong></div>
+                  <div><strong>Total Invoice Value:</strong> <strong className="mono" style={{ color: 'var(--brand-primary)' }}>₹{parseFloat(gst.total_invoice_value).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong></div>
                 </div>
               ) : (
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontStyle: 'italic' }}>
@@ -97,8 +97,8 @@ export default function DiscrepancyModal({ record, onClose }) {
               padding: '1rem',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#818cf8' }}>ERP AP REGISTER</span>
-                {erp ? <CheckCircle2 size={14} color="#34d399" /> : <FileQuestion size={14} color="#f87171" />}
+                <span style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--brand-secondary)' }}>ERP AP REGISTER</span>
+                {erp ? <CheckCircle2 size={14} color="var(--status-exact-text)" /> : <FileQuestion size={14} color="var(--status-unmatched-text)" />}
               </div>
               {erp ? (
                 <div style={{ fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
@@ -107,7 +107,7 @@ export default function DiscrepancyModal({ record, onClose }) {
                   <div><strong>Vendor Name:</strong> {erp.supplier_name || '-'}</div>
                   <div><strong>Posting Date:</strong> <span className="mono">{erp.invoice_date}</span></div>
                   <div><strong>Taxable Value:</strong> <span className="mono">₹{parseFloat(erp.taxable_value).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span></div>
-                  <div><strong>Total Amount:</strong> <strong className="mono" style={{ color: '#818cf8' }}>₹{parseFloat(erp.total_invoice_value).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong></div>
+                  <div><strong>Total Amount:</strong> <strong className="mono" style={{ color: 'var(--brand-secondary)' }}>₹{parseFloat(erp.total_invoice_value).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong></div>
                 </div>
               ) : (
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontStyle: 'italic' }}>
@@ -119,15 +119,15 @@ export default function DiscrepancyModal({ record, onClose }) {
 
           {/* AI Remarks Box */}
           <div style={{
-            background: 'rgba(99, 102, 241, 0.08)',
-            border: '1px solid rgba(99, 102, 241, 0.25)',
+            background: 'rgba(124, 82, 51, 0.04)',
+            border: '1px solid rgba(124, 82, 51, 0.12)',
             borderRadius: 'var(--radius-md)',
             padding: '1rem 1.25rem',
             display: 'flex',
             flexDirection: 'column',
             gap: '0.5rem',
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#818cf8', fontWeight: '600', fontSize: '0.875rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--brand-primary)', fontWeight: '600', fontSize: '0.875rem' }}>
               <Sparkles size={16} /> AI Evidence-Based Remarks
             </div>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-primary)', lineHeight: '1.6' }}>
@@ -146,7 +146,7 @@ export default function DiscrepancyModal({ record, onClose }) {
             gap: '0.35rem',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.8rem' }}>
-              <ShieldCheck size={15} color="#10b981" /> Structured Audit Trail Log
+              <ShieldCheck size={15} color="var(--status-exact-text)" /> Structured Audit Trail Log
             </div>
             <code className="mono" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               {record.audit_remarks}
@@ -175,9 +175,9 @@ export default function DiscrepancyModal({ record, onClose }) {
                     {record.discrepancies.map((d, idx) => (
                       <tr key={idx}>
                         <td><strong className="mono">{d.field_name}</strong></td>
-                        <td className="mono" style={{ color: '#38bdf8' }}>{String(d.gst_value || '-')}</td>
-                        <td className="mono" style={{ color: '#818cf8' }}>{String(d.erp_value || '-')}</td>
-                        <td className="mono" style={{ fontWeight: '600', color: d.variance_amount ? '#f87171' : 'var(--text-muted)' }}>
+                        <td className="mono" style={{ color: 'var(--brand-primary)' }}>{String(d.gst_value || '-')}</td>
+                        <td className="mono" style={{ color: 'var(--brand-secondary)' }}>{String(d.erp_value || '-')}</td>
+                        <td className="mono" style={{ fontWeight: '600', color: d.variance_amount ? 'var(--status-unmatched-text)' : 'var(--text-muted)' }}>
                           {d.variance_amount ? `₹${parseFloat(d.variance_amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}` : '-'}
                         </td>
                         <td style={{ fontSize: '0.825rem' }}>{d.discrepancy_note}</td>

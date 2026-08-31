@@ -41,11 +41,11 @@ export default function ReportExport({ sessionId, totalRecords }) {
       justifyContent: 'space-between',
       flexWrap: 'wrap',
       gap: '1.25rem',
-      background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%)',
+      background: 'var(--bg-card-muted)',
     }}>
       <div>
         <h3 style={{ fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <FileSpreadsheet size={20} color="#10b981" /> Export Audit & Reconciliation Reports
+          <FileSpreadsheet size={20} color="var(--status-exact-text)" /> Export Audit & Reconciliation Reports
         </h3>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '0.25rem' }}>
           Download 3-Tab Excel Workbook (Executive Summary, Details, Discrepancies Log) or flat CSV.
@@ -70,7 +70,7 @@ export default function ReportExport({ sessionId, totalRecords }) {
           onClick={() => handleExport('xlsx')}
           disabled={isExporting}
           className="btn btn-primary"
-          style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
+          style={{ background: 'var(--brand-primary)', color: '#ffffff' }}
         >
           {isExporting ? <RefreshCw size={16} className="animate-spin" /> : <FileSpreadsheet size={16} />}
           Download Multi-Tab Excel (.xlsx)
@@ -92,7 +92,7 @@ export default function ReportExport({ sessionId, totalRecords }) {
           display: 'flex',
           alignItems: 'center',
           gap: '0.5rem',
-          color: '#34d399',
+          color: 'var(--status-exact-text)',
           fontSize: '0.85rem',
           paddingTop: '0.5rem',
           borderTop: '1px solid var(--border-subtle)',

@@ -2,46 +2,49 @@ import React, { useState } from 'react';
 import { UploadCloud, FileText, CheckCircle2, AlertCircle, ArrowRight, Sparkles, Database } from 'lucide-react';
 import { uploadFiles } from '../services/api';
 
-// Embedded sample raw CSV data for 1-click instant demo loading
 const SAMPLE_GST_CSV = `GSTIN of Supplier,Trade/Legal Name,Invoice number,Invoice type,Invoice Date,Invoice Value,Place of supply,Taxable Value,Integrated Tax,Central Tax,State/UT Tax,Cess
-27AABCU9603R1ZM,Apex Industrial Solutions Pvt Ltd,INV/2026/001,Regular,02-07-2026,118000.00,27-Maharashtra,100000.00,0.00,9000.00,9000.00,0.00
-29AADCB2212P1ZT,Zenith Cloud Technologies LLP,2026-BLR-045,Regular,05-07-2026,295000.00,29-Karnataka,250000.00,45000.00,0.00,0.00,0.00
-07AAACL1234D1ZE,Lumina Electricals Ltd,CRN/26-27/012,Credit Note,08-07-2026,17700.00,07-Delhi,15000.00,0.00,1350.00,1350.00,0.00
-27AAECB4455F1ZK,Bharat Auto Components Ltd,MUM/2026/899,Regular,10-07-2026,650000.00,27-Maharashtra,500000.00,0.00,70000.00,70000.00,10000.00
-36AAACG6789K1ZS,Delta Logistics India Ltd,HYD/2026/102,Regular,11-07-2026,94400.00,36-Telangana,80000.00,14400.00,0.00,0.00,0.00
-07AAACK8899L1ZU,Vortex Software Corp,DEL-2026-554,Regular,15-07-2026,53100.00,07-Delhi,45000.00,0.00,4050.00,4050.00,0.00
-24AAACR5566T1ZV,Reliance Polymac India,INV-000452,Regular,18-07-2026,141600.00,24-Gujarat,120000.00,21600.00,0.00,0.00,0.00
-19AABCK3344M1ZW,Eastern Packaging Works,KOL/26/091,Regular,20-07-2026,70800.00,19-West Bengal,60000.00,0.00,5400.00,5400.00,0.00
-33AAACS7788P1ZX,Southern Metal Works,TN-2026-331,Regular,22-07-2026,88901.80,33-Tamil Nadu,75340.50,0.00,6780.65,6780.65,0.00
-27AAACN9900Q1ZY,Pune Precision Tools,PUN/JUL/014,Regular,23-07-2026,37760.00,27-Maharashtra,32000.00,0.00,2880.00,2880.00,0.00
-06AAACV1122N1ZB,Haryana Petrochemicals Ltd,INV/2026/780,Regular,25-07-2026,236000.00,06-Haryana,200000.00,0.00,18000.00,18000.00,0.00
-08AAACM4433R1ZC,Rajasthan Marbles & Tiles,RAJ-26-440,Regular,26-07-2026,118000.00,08-Rajasthan,100000.00,0.00,9000.00,9000.00,0.00
-33AABCT9988S1ZD,Chennai Logistics Hub,GST-ONLY-101,Regular,27-07-2026,49560.00,33-Tamil Nadu,42000.00,7560.00,0.00,0.00,0.00
-27AAACW5544K1ZE,Godrej Security Systems,GST-ONLY-102,Regular,28-07-2026,100300.00,27-Maharashtra,85000.00,0.00,7650.00,7650.00,0.00
-27AAACD8877P1ZH,Tata Steel Distributors,DUP-INV-888,Regular,31-07-2026,177000.00,27-Maharashtra,150000.00,0.00,13500.00,13500.00,0.00
-27AAACD8877P1ZH,Tata Steel Distributors,DUP-INV-888,Regular,31-07-2026,177000.00,27-Maharashtra,150000.00,0.00,13500.00,13500.00,0.00
-24AAACE9988Q1ZJ,Gujarat Chemicals Ltd,DUP-ERP-999,Regular,31-07-2026,106200.00,24-Gujarat,90000.00,0.00,8100.00,8100.00,0.00
-29AAACP1122Q1ZK,Infosys BPO Services,INF-2026-901,Regular,31-07-2026,59000.00,29-Karnataka,50000.00,9000.00,0.00,0.00,0.00`;
+27AABCU9603R1ZM,Apex Industrial Solutions Pvt Ltd,INV/2026/001,Regular,02-07-2026,118000.0,27-Maharashtra,100000.0,0.0,9000.0,9000.0,0.0
+29AADCB2212P1ZT,Zenith Cloud Technologies LLP,2026-BLR-045,Regular,05-07-2026,295000.0,29-Karnataka,250000.0,45000.0,0.0,0.0,0.0
+07AAACL1234D1ZE,Lumina Electricals Ltd,CRN/26-27/012,Credit Note,08-07-2026,17700.0,07-Delhi,15000.0,0.0,1350.0,1350.0,0.0
+27AAECB4455F1ZK,Bharat Auto Components Ltd,MUM/2026/899,Regular,10-07-2026,650000.0,27-Maharashtra,500000.0,0.0,70000.0,70000.0,10000.0
+36AAACG6789K1ZS,Delta Logistics India Ltd,HYD/2026/102,Regular,11-07-2026,94400.0,36-Telangana,80000.0,14400.0,0.0,0.0,0.0
+07AAACK8899L1ZU,Vortex Software Corp,DEL-2026-554,Regular,15-07-2026,53100.0,07-Delhi,45000.0,0.0,4050.0,4050.0,0.0
+24AAACR5566T1ZV,Reliance Polymac India,INV-000452,Regular,18-07-2026,141600.0,24-Gujarat,120000.0,21600.0,0.0,0.0,0.0
+19AABCK3344M1ZW,Eastern Packaging Works,KOL/26/091,Regular,20-07-2026,70800.0,19-West Bengal,60000.0,0.0,5400.0,5400.0,0.0
+33AAACS7788P1ZX,Southern Metal Works,TN-2026-331,Regular,22-07-2026,88901.8,33-Tamil Nadu,75340.5,0.0,6780.65,6780.65,0.0
+27AAACN9900Q1ZY,Pune Precision Tools,PUN/JUL/014,Regular,23-07-2026,37760.0,27-Maharashtra,32000.0,0.0,2880.0,2880.0,0.0
+06AAACV1122N1ZB,Haryana Petrochemicals Ltd,INV/2026/780,Regular,25-07-2026,236000.0,06-Haryana,200000.0,0.0,18000.0,18000.0,0.0
+08AAACM4433R1ZC,Rajasthan Marbles & Tiles,RAJ-26-440,Regular,26-07-2026,118000.0,08-Rajasthan,100000.0,0.0,9000.0,9000.0,0.0
+33AABCT9988S1ZD,Chennai Logistics Hub,GST-ONLY-101,Regular,27-07-2026,49560.0,33-Tamil Nadu,42000.0,7560.0,0.0,0.0,0.0
+27AAACW5544K1ZE,Godrej Security Systems,GST-ONLY-102,Regular,28-07-2026,100300.0,27-Maharashtra,85000.0,0.0,7650.0,7650.0,0.0
+27AAACD8877P1ZH,Tata Steel Distributors,DUP-INV-888,Regular,31-07-2026,177000.0,27-Maharashtra,150000.0,0.0,13500.0,13500.0,0.0
+27AAACD8877P1ZH,Tata Steel Distributors,DUP-INV-888,Regular,31-07-2026,177000.0,27-Maharashtra,150000.0,0.0,13500.0,13500.0,0.0
+24AAACE9988Q1ZJ,Gujarat Chemicals Ltd,DUP-ERP-999,Regular,31-07-2026,106200.0,24-Gujarat,90000.0,0.0,8100.0,8100.0,0.0
+29AAACP1122Q1ZK,Infosys BPO Services,INF-2026-901,Regular,31-07-2026,59000.0,29-Karnataka,50000.0,9000.0,0.0,0.0,0.0
+27AAACN1122M1ZX,Alpha Traders,INV-2026-902,Regular,31-07-2026,11800.0,27-Maharashtra,10000.0,0.0,900.0,900.0,0.0
+07AAACL5566K1ZY,Beta Industries,BETA/2026/088,Regular,31-07-2026,59000.0,07-Delhi,50000.0,0.0,4500.0,4500.0,0.0`;
 
 const SAMPLE_ERP_CSV = `Vendor_GSTIN,Vendor_Name,Bill_No,Doc_Type,Posting_Date,Net_Taxable_Amt,CGST_Amt,SGST_Amt,IGST_Amt,Cess_Amt,Total_Amount,POS
-27AABCU9603R1ZM,Apex Industrial Solutions Pvt Ltd,INV/2026/001,INV,2026-07-02,100000.00,9000.00,9000.00,0.00,0.00,118000.00,27
-29AADCB2212P1ZT,Zenith Cloud Technologies LLP,2026-BLR-045,INV,2026-07-05,250000.00,0.00,0.00,45000.00,0.00,295000.00,29
-07AAACL1234D1ZE,Lumina Electricals Ltd,CRN/26-27/012,CN,2026-07-08,15000.00,1350.00,1350.00,0.00,0.00,17700.00,07
-27AAECB4455F1ZK,Bharat Auto Components Ltd,MUM/2026/899,INV,2026-07-10,500000.00,70000.00,70000.00,0.00,10000.00,650000.00,27
-36AAACG6789K1ZS,Delta Logistics India Ltd,HYD/2026/102,INV,2026-07-11,80000.00,7200.00,7200.00,0.00,0.00,94400.00,36
-07AAACK8899L1ZU,Vortex Software Corp,DEL-2026-554,INV,2026-07-17,45000.00,4050.00,4050.00,0.00,0.00,53100.00,07
-24AAACR5566T1ZV,Reliance Polymac India,INV452,INV,2026-07-18,120000.00,0.00,0.00,21600.00,0.00,141600.00,24
-19AABCK3344M1ZW,Eastern Packaging Works,KOL-26-091,INV,2026-07-20,60000.00,5400.00,5400.00,0.00,0.00,70800.00,19
-33AAACS7788P1ZX,Southern Metal Works,TN-2026-331,INV,2026-07-22,75340.00,6780.60,6780.60,0.00,0.00,88901.20,33
-27AAACN9900Q1ZY,Pune Precision Tools,PUN-JUL-014,INV,2026-07-24,32000.00,2880.00,2880.00,0.00,0.00,37760.00,27
-06AAACV1122N1ZB,Haryana Petrochemicals Ltd,INV/2026/780,INV,2026-07-25,150000.00,13500.00,13500.00,0.00,0.00,177000.00,06
-08AAACM4433R1ZC,Rajasthan Marbles & Tiles,RAJ-26-440,INV,2026-07-26,100000.00,6000.00,6000.00,0.00,0.00,112000.00,08
-29AAACF6655L1ZF,Bangalore IT Infra Pvt Ltd,ERP-ONLY-201,INV,2026-07-29,65000.00,5850.00,5850.00,0.00,0.00,76700.00,29
-07AAACG7766M1ZG,Delhi Printing Press,ERP-ONLY-202,INV,2026-07-30,28000.00,2520.00,2520.00,0.00,0.00,33040.00,07
-27AAACD8877P1ZH,Tata Steel Distributors,DUP-INV-888,INV,2026-07-31,150000.00,13500.00,13500.00,0.00,0.00,177000.00,27
-24AAACE9988Q1ZJ,Gujarat Chemicals Ltd,DUP-ERP-999,INV,2026-07-31,90000.00,8100.00,8100.00,0.00,0.00,106200.00,24
-24AAACE9988Q1ZJ,Gujarat Chemicals Ltd,DUP-ERP-999,INV,2026-07-31,90000.00,8100.00,8100.00,0.00,0.00,106200.00,24
-29AAACP1122Q1ZK,Infosys BPO Services,INF-2026-901,INV,2026-07-31,50000.00,0.00,0.00,9000.00,0.00,59000.00,29`;
+27AABCU9603R1ZM,Apex Industrial Solutions Pvt Ltd,INV/2026/001,INV,2026-07-02,100000.0,9000.0,9000.0,0.0,0.0,118000.0,27
+29AADCB2212P1ZT,Zenith Cloud Technologies LLP,2026-BLR-045,INV,2026-07-05,250000.0,0.0,0.0,45000.0,0.0,295000.0,29
+07AAACL1234D1ZE,Lumina Electricals Ltd,CRN/26-27/012,CN,2026-07-08,15000.0,1350.0,1350.0,0.0,0.0,17700.0,07
+27AAECB4455F1ZK,Bharat Auto Components Ltd,MUM/2026/899,INV,2026-07-10,500000.0,70000.0,70000.0,0.0,10000.0,650000.0,27
+36AAACG6789K1ZS,Delta Logistics India Ltd,HYD/2026/102,INV,2026-07-11,80000.0,7200.0,7200.0,0.0,0.0,94400.0,36
+07AAACK8899L1ZU,Vortex Software Corp,DEL-2026-554,INV,2026-07-17,45000.0,4050.0,4050.0,0.0,0.0,53100.0,07
+24AAACR5566T1ZV,Reliance Polymac India,INV452,INV,2026-07-18,120000.0,0.0,0.0,21600.0,0.0,141600.0,24
+19AABCK3344M1ZW,Eastern Packaging Works,KOL-26-091,INV,2026-07-20,60000.0,5400.0,5400.0,0.0,0.0,70800.0,19
+33AAACS7788P1ZX,Southern Metal Works,TN-2026-331,INV,2026-07-22,75340.0,6780.6,6780.6,0.0,0.0,88901.2,33
+27AAACN9900Q1ZY,Pune Precision Tools,PUN-JUL-014,INV,2026-07-24,32000.0,2880.0,2880.0,0.0,0.0,37760.0,27
+06AAACV1122N1ZB,Haryana Petrochemicals Ltd,INV/2026/780,INV,2026-07-25,150000.0,13500.0,13500.0,0.0,0.0,177000.0,06
+08AAACM4433R1ZC,Rajasthan Marbles & Tiles,RAJ-26-440,INV,2026-07-26,100000.0,6000.0,6000.0,0.0,0.0,112000.0,08
+29AAACF6655L1ZF,Bangalore IT Infra Pvt Ltd,ERP-ONLY-201,INV,2026-07-29,65000.0,5850.0,5850.0,0.0,0.0,76700.0,29
+07AAACG7766M1ZG,Delhi Printing Press,ERP-ONLY-202,INV,2026-07-30,28000.0,2520.0,2520.0,0.0,0.0,33040.0,07
+27AAACD8877P1ZH,Tata Steel Distributors,DUP-INV-888,INV,2026-07-31,150000.0,13500.0,13500.0,0.0,0.0,177000.0,27
+24AAACE9988Q1ZJ,Gujarat Chemicals Ltd,DUP-ERP-999,INV,2026-07-31,90000.0,8100.0,8100.0,0.0,0.0,106200.0,24
+24AAACE9988Q1ZJ,Gujarat Chemicals Ltd,DUP-ERP-999,INV,2026-07-31,90000.0,8100.0,8100.0,0.0,0.0,106200.0,24
+29AAACP1122Q1ZK,Infosys BPO Services,INF-2026-901,INV,2026-07-31,50000.0,0.0,0.0,9000.0,0.0,59000.0,29
+27AAACN1122M1ZX,Alpha Traders,INV-2026-902,INV,2026-07-31,10000.0,900.0,900.0,0.0,0.0,11800.0,27
+07AAACL5566K1ZY,Beta Industries,BETA-2026-088,INV,2026-07-31,50000.0,4500.0,4500.0,0.0,0.0,59000.0,07`;
 
 export default function FileUpload({ onUploadSuccess, sessionId }) {
   const [gstFile, setGstFile] = useState(null);
@@ -64,7 +67,7 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
     const erpBlob = new Blob([SAMPLE_ERP_CSV], { type: 'text/csv' });
 
     const gstSampleFile = new File([gstBlob], 'gst_portal_sample.csv', { type: 'text/csv' });
-    const erpSampleFile = new File([erpBlob], 'erp_invoices_sample.csv', { type: 'text/csv' });
+    const erpSampleFile = new File([erpBlob], 'erp_invoices.csv', { type: 'text/csv' });
 
     setGstFile(gstSampleFile);
     setErpFile(erpSampleFile);
@@ -109,7 +112,7 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
       }}>
         <div>
           <h2 style={{ fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <UploadCloud size={22} color="#0ea5e9" /> Ingest Invoice Datasets
+            <UploadCloud size={22} color="var(--brand-primary)" /> Ingest Invoice Datasets
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
             Upload GSTR-2B/2A export file and ERP AP Register (.xlsx, .xls, .csv).
@@ -122,12 +125,105 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
           style={{
             borderColor: 'var(--brand-primary)',
             color: 'var(--brand-primary)',
-            background: 'rgba(14, 165, 233, 0.1)',
+            background: 'rgba(124, 82, 51, 0.08)',
           }}
         >
-          <Sparkles size={16} /> Quick Load 18-Record Sample Dataset
+          <Sparkles size={16} /> Quick Load 20-Record Sample Dataset
         </button>
       </div>
+
+      {/* Download Sample Files Bar */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '1.25rem',
+        flexWrap: 'wrap',
+        padding: '1rem 1.5rem',
+        background: 'rgba(124, 82, 51, 0.04)',
+        border: '1px solid rgba(124, 82, 51, 0.12)',
+        borderRadius: 'var(--radius-md)',
+        marginTop: '-1rem',
+        fontSize: '0.9rem',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-primary)', fontWeight: '500' }}>
+          <Database size={16} color="var(--brand-primary)" />
+          <span>Download Sample Datasets (20 Records):</span>
+        </div>
+        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>GST Portal:</span>
+          <a
+            href="/api/v1/upload/sample-files/gst_portal_sample.csv"
+            download
+            style={{
+              color: 'var(--brand-primary)',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              fontWeight: '500',
+              transition: 'opacity 0.2s',
+            }}
+            onMouseOver={(e) => e.target.style.opacity = 0.8}
+            onMouseOut={(e) => e.target.style.opacity = 1}
+          >
+            <FileText size={14} /> CSV
+          </a>
+          <a
+            href="/api/v1/upload/sample-files/gst_portal_sample.xlsx"
+            download
+            style={{
+              color: 'var(--brand-primary)',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              fontWeight: '500',
+              transition: 'opacity 0.2s',
+            }}
+            onMouseOver={(e) => e.target.style.opacity = 0.8}
+            onMouseOut={(e) => e.target.style.opacity = 1}
+          >
+            <FileText size={14} /> Excel (.xlsx)
+          </a>
+          
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginLeft: '0.5rem' }}>ERP System:</span>
+          <a
+            href="/api/v1/upload/sample-files/erp_invoices.csv"
+            download
+            style={{
+              color: 'var(--brand-secondary)',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              fontWeight: '500',
+              transition: 'opacity 0.2s',
+            }}
+            onMouseOver={(e) => e.target.style.opacity = 0.8}
+            onMouseOut={(e) => e.target.style.opacity = 1}
+          >
+            <FileText size={14} /> CSV
+          </a>
+          <a
+            href="/api/v1/upload/sample-files/erp-invoices.xlsx"
+            download
+            style={{
+              color: 'var(--brand-secondary)',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              fontWeight: '500',
+              transition: 'opacity 0.2s',
+            }}
+            onMouseOver={(e) => e.target.style.opacity = 0.8}
+            onMouseOut={(e) => e.target.style.opacity = 1}
+          >
+            <FileText size={14} /> Excel (.xlsx)
+          </a>
+        </div>
+      </div>
+
 
       {error && (
         <div style={{
@@ -154,9 +250,9 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
       }}>
         {/* GST Portal Dropzone */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifycontent: 'space-between' }}>
             <h3 style={{ fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Database size={18} color="#0ea5e9" /> 1. GST Portal Export Data
+              <Database size={18} color="var(--brand-primary)" /> 1. GST Portal Export Data
             </h3>
             <span className="badge badge-ai">GSTR-2B / 2A</span>
           </div>
@@ -167,8 +263,8 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
             padding: '2.5rem 1.5rem',
             textAlign: 'center',
             cursor: 'pointer',
-            background: gstFile ? 'rgba(16, 185, 129, 0.05)' : 'var(--bg-input)',
-            borderColor: gstFile ? '#10b981' : 'var(--border-subtle)',
+            background: gstFile ? 'rgba(22, 101, 52, 0.05)' : 'var(--bg-input)',
+            borderColor: gstFile ? 'var(--status-exact-text)' : 'var(--border-subtle)',
             transition: 'all 0.2s ease',
             display: 'flex',
             flexDirection: 'column',
@@ -183,7 +279,7 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
             />
             {gstFile ? (
               <>
-                <CheckCircle2 size={36} color="#10b981" />
+                <CheckCircle2 size={36} color="var(--status-exact-text)" />
                 <div>
                   <p style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{gstFile.name}</p>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
@@ -205,9 +301,9 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
 
         {/* ERP Invoices Dropzone */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifycontent: 'space-between' }}>
             <h3 style={{ fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Database size={18} color="#6366f1" /> 2. ERP Invoices Register
+              <Database size={18} color="var(--brand-secondary)" /> 2. ERP Invoices Register
             </h3>
             <span className="badge badge-heuristic">SAP / Tally / Zoho</span>
           </div>
@@ -218,8 +314,8 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
             padding: '2.5rem 1.5rem',
             textAlign: 'center',
             cursor: 'pointer',
-            background: erpFile ? 'rgba(16, 185, 129, 0.05)' : 'var(--bg-input)',
-            borderColor: erpFile ? '#10b981' : 'var(--border-subtle)',
+            background: erpFile ? 'rgba(22, 101, 52, 0.05)' : 'var(--bg-input)',
+            borderColor: erpFile ? 'var(--status-exact-text)' : 'var(--border-subtle)',
             transition: 'all 0.2s ease',
             display: 'flex',
             flexDirection: 'column',
@@ -234,7 +330,7 @@ export default function FileUpload({ onUploadSuccess, sessionId }) {
             />
             {erpFile ? (
               <>
-                <CheckCircle2 size={36} color="#10b981" />
+                <CheckCircle2 size={36} color="var(--status-exact-text)" />
                 <div>
                   <p style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{erpFile.name}</p>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>

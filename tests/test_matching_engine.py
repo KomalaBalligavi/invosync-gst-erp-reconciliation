@@ -102,8 +102,8 @@ def test_full_reconciliation_sample_dataset(sample_normalized_records):
             summary = response.summary
             records = response.records
 
-            assert summary.total_gst_records == 18
-            assert summary.total_erp_records == 18
+            assert summary.total_gst_records == 20
+            assert summary.total_erp_records == 20
             assert summary.exact_matches_count >= 4
             assert summary.partial_matches_count >= 5
 

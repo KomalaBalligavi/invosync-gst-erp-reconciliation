@@ -1,3 +1,4 @@
+# Trigger uvicorn reload to load the newly set gemini-3.5-flash model
 """FastAPI application entry point for InvoSync."""
 
 from fastapi import FastAPI

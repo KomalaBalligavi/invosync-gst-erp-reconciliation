@@ -187,10 +187,10 @@ def test_sample_datasets_integrity():
     df_erp_csv = pd.read_csv(erp_csv)
     df_erp_xlsx = pd.read_excel(erp_xlsx)
 
-    assert len(df_gst_csv) == 18
-    assert len(df_gst_xlsx) == 18
-    assert len(df_erp_csv) == 18
-    assert len(df_erp_xlsx) == 18
+    assert len(df_gst_csv) == 20
+    assert len(df_gst_xlsx) == 20
+    assert len(df_erp_csv) == 20
+    assert len(df_erp_xlsx) == 20
 
     # Verify column structures differ (to test AI mapping)
     assert "GSTIN of Supplier" in df_gst_csv.columns

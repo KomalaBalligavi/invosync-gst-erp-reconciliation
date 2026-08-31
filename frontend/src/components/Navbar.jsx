@@ -5,7 +5,7 @@ export default function Navbar({ sessionId, currentStep, onReset }) {
   return (
     <header style={{
       borderBottom: '1px solid var(--border-subtle)',
-      background: 'rgba(15, 23, 42, 0.85)',
+      background: 'rgba(252, 251, 250, 0.9)',
       backdropFilter: 'blur(8px)',
       position: 'sticky',
       top: 0,
@@ -62,7 +62,7 @@ export default function Navbar({ sessionId, currentStep, onReset }) {
               borderRadius: '9999px',
               border: '1px solid var(--border-subtle)',
             }}>
-              <ShieldCheck size={14} color="#34d399" />
+              <ShieldCheck size={14} color="var(--status-exact-text)" />
               <span>Session: <strong className="mono" style={{ color: 'var(--text-secondary)' }}>{sessionId.slice(0, 8)}...</strong></span>
             </div>
           )}

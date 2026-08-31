@@ -38,8 +38,8 @@ def test_full_api_workflow_end_to_end():
     assert upload_res.status_code == 200
     upload_data = upload_res.json()
     assert upload_data["success"] is True
-    assert upload_data["gst_file"]["total_rows"] == 18
-    assert upload_data["erp_file"]["total_rows"] == 18
+    assert upload_data["gst_file"]["total_rows"] == 20
+    assert upload_data["erp_file"]["total_rows"] == 20
 
     # Step 2: Suggest Mappings with Gemini Mock
     mock_gst_mapping_res = json.dumps({
@@ -148,8 +148,8 @@ def test_full_api_workflow_end_to_end():
             reconcile_data = reconcile_res.json()
             assert reconcile_data["success"] is True
             summary = reconcile_data["summary"]
-            assert summary["total_gst_records"] == 18
-            assert summary["total_erp_records"] == 18
+            assert summary["total_gst_records"] == 20
+            assert summary["total_erp_records"] == 20
 
     # Step 5: Export Excel Report
     export_res = client.post(

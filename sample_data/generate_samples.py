@@ -282,6 +282,36 @@ def generate_datasets():
             "Central Tax": 0.00,
             "State/UT Tax": 0.00,
             "Cess": 0.00
+        },
+        # 19. Exact Match (Intra-state)
+        {
+            "GSTIN of Supplier": "27AAACN1122M1ZX",
+            "Trade/Legal Name": "Alpha Traders",
+            "Invoice number": "INV-2026-902",
+            "Invoice type": "Regular",
+            "Invoice Date": "31-07-2026",
+            "Invoice Value": 11800.00,
+            "Place of supply": "27-Maharashtra",
+            "Taxable Value": 10000.00,
+            "Integrated Tax": 0.00,
+            "Central Tax": 900.00,
+            "State/UT Tax": 900.00,
+            "Cess": 0.00
+        },
+        # 20. Partial Match (Fuzzy invoice number: BETA/2026/088 vs BETA-2026-088)
+        {
+            "GSTIN of Supplier": "07AAACL5566K1ZY",
+            "Trade/Legal Name": "Beta Industries",
+            "Invoice number": "BETA/2026/088",
+            "Invoice type": "Regular",
+            "Invoice Date": "31-07-2026",
+            "Invoice Value": 59000.00,
+            "Place of supply": "07-Delhi",
+            "Taxable Value": 50000.00,
+            "Integrated Tax": 0.00,
+            "Central Tax": 4500.00,
+            "State/UT Tax": 4500.00,
+            "Cess": 0.00
         }
     ]
 
@@ -556,6 +586,36 @@ def generate_datasets():
             "Cess_Amt": 0.00,
             "Total_Amount": 59000.00,
             "POS": "29"
+        },
+        # 19. Matches GST Row 19 (Exact Match)
+        {
+            "Vendor_GSTIN": "27AAACN1122M1ZX",
+            "Vendor_Name": "Alpha Traders",
+            "Bill_No": "INV-2026-902",
+            "Doc_Type": "INV",
+            "Posting_Date": "2026-07-31",
+            "Net_Taxable_Amt": 10000.00,
+            "CGST_Amt": 900.00,
+            "SGST_Amt": 900.00,
+            "IGST_Amt": 0.00,
+            "Cess_Amt": 0.00,
+            "Total_Amount": 11800.00,
+            "POS": "27"
+        },
+        # 20. Matches GST Row 20 (Partial Match - Fuzzy Invoice Number: BETA-2026-088 vs BETA/2026/088)
+        {
+            "Vendor_GSTIN": "07AAACL5566K1ZY",
+            "Vendor_Name": "Beta Industries",
+            "Bill_No": "BETA-2026-088",
+            "Doc_Type": "INV",
+            "Posting_Date": "2026-07-31",
+            "Net_Taxable_Amt": 50000.00,
+            "CGST_Amt": 4500.00,
+            "SGST_Amt": 4500.00,
+            "IGST_Amt": 0.00,
+            "Cess_Amt": 0.00,
+            "Total_Amount": 59000.00,
+            "POS": "07"
         }
     ]
 
@@ -576,6 +636,11 @@ def generate_datasets():
     erp_xlsx_path = os.path.join(out_dir, "erp_invoices_sample.xlsx")
     df_erp.to_csv(erp_csv_path, index=False)
     df_erp.to_excel(erp_xlsx_path, index=False, sheet_name="ERP_AP_Register")
+
+    # Also save with requested names: erp_invoices.csv and erp-invoices.xlsx
+    df_erp.to_csv(os.path.join(out_dir, "erp_invoices.csv"), index=False)
+    df_erp.to_excel(os.path.join(out_dir, "erp-invoices.xlsx"), index=False, sheet_name="ERP_AP_Register")
+    df_erp.to_excel(os.path.join(out_dir, "erp_invoices.xlsx"), index=False, sheet_name="ERP_AP_Register")
 
     print(f"Generated {len(df_gst)} GST records -> {gst_csv_path}, {gst_xlsx_path}")
     print(f"Generated {len(df_erp)} ERP records -> {erp_csv_path}, {erp_xlsx_path}")

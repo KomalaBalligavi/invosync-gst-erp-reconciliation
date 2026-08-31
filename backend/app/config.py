@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     
     # AI Service Settings
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-3.6-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash"
     
     # Default Reconciliation Thresholds (User-configurable in UI)
     DEFAULT_AMOUNT_TOLERANCE: Decimal = Decimal("1.00")

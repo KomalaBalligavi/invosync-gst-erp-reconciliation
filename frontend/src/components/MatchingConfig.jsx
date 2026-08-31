@@ -72,7 +72,7 @@ export default function MatchingConfig({ sessionId, onReconcileSuccess, onBack }
       }}>
         <div>
           <h2 style={{ fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Cpu size={22} color="#818cf8" /> Gemini Agentic Reconciliation Guidelines
+            <Cpu size={22} color="var(--brand-primary)" /> Gemini Agentic Reconciliation Guidelines
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
             Configure the decision parameters and domain instructions provided to Google Gemini.
@@ -110,7 +110,7 @@ export default function MatchingConfig({ sessionId, onReconcileSuccess, onBack }
         {/* Card 1: Tolerance Guidelines for AI Agent */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
-            <Zap size={20} color="#38bdf8" />
+            <Zap size={20} color="var(--brand-secondary)" />
             <h3 style={{ fontSize: '1.1rem' }}>Tolerance Guidelines for Gemini Reasoning</h3>
           </div>
 
@@ -118,7 +118,7 @@ export default function MatchingConfig({ sessionId, onReconcileSuccess, onBack }
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
               <label><strong>Amount Variance Guideline:</strong></label>
-              <span className="mono" style={{ color: '#38bdf8', fontWeight: '600' }}>₹{amountTolerance}</span>
+              <span className="mono" style={{ color: 'var(--brand-primary)', fontWeight: '600' }}>₹{amountTolerance}</span>
             </div>
             <input
               type="range"
@@ -137,7 +137,7 @@ export default function MatchingConfig({ sessionId, onReconcileSuccess, onBack }
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
               <label><strong>Date Variance Guideline:</strong></label>
-              <span className="mono" style={{ color: '#38bdf8', fontWeight: '600' }}>±{dateToleranceDays} calendar days</span>
+              <span className="mono" style={{ color: 'var(--brand-primary)', fontWeight: '600' }}>±{dateToleranceDays} calendar days</span>
             </div>
             <input
               type="range"
@@ -156,7 +156,7 @@ export default function MatchingConfig({ sessionId, onReconcileSuccess, onBack }
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
               <label><strong>Invoice Number Similarity Guideline:</strong></label>
-              <span className="mono" style={{ color: '#38bdf8', fontWeight: '600' }}>{fuzzyThreshold}%</span>
+              <span className="mono" style={{ color: 'var(--brand-primary)', fontWeight: '600' }}>{fuzzyThreshold}%</span>
             </div>
             <input
               type="range"
@@ -197,7 +197,7 @@ export default function MatchingConfig({ sessionId, onReconcileSuccess, onBack }
         {/* Card 2: Custom AI Agent Instructions */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
-            <Sparkles size={20} color="#818cf8" />
+            <Sparkles size={20} color="var(--brand-primary)" />
             <h3 style={{ fontSize: '1.1rem' }}>Custom Agentic Instructions</h3>
           </div>
 

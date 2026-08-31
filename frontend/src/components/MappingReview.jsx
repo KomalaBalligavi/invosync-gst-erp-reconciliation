@@ -108,7 +108,7 @@ export default function MappingReview({ sessionId, onMappingConfirmed, onBack })
   if (isLoading) {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-        <RefreshCw size={36} color="#818cf8" className="animate-pulse-glow" style={{ animation: 'spin 1.5s linear infinite' }} />
+        <RefreshCw size={36} color="var(--brand-primary)" className="animate-pulse-glow" style={{ animation: 'spin 1.5s linear infinite' }} />
         <h3 style={{ marginTop: '1.25rem' }}>Google Gemini AI Analyzing Headers & Proposing Schema Mappings...</h3>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '0.5rem' }}>
           Gemini 3.6 Flash is mapping GST Portal and ERP column headers to canonical invoice fields with zero heuristic fallback.
@@ -133,7 +133,7 @@ export default function MappingReview({ sessionId, onMappingConfirmed, onBack })
       }}>
         <div>
           <h2 style={{ fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <SplitSquareVertical size={22} color="#0ea5e9" /> Gemini AI Column Mapping Review
+            <SplitSquareVertical size={22} color="var(--brand-primary)" /> Gemini AI Column Mapping Review
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
             Google Gemini has inferred field semantics. You can review, modify, or fine-tune mappings before reconciliation.
@@ -145,7 +145,7 @@ export default function MappingReview({ sessionId, onMappingConfirmed, onBack })
           className="btn btn-secondary"
           style={{ fontSize: '0.825rem' }}
         >
-          <Sparkles size={14} color="#818cf8" /> Re-run Gemini AI Mapping
+          <Sparkles size={14} color="var(--brand-primary)" /> Re-run Gemini AI Mapping
         </button>
       </div>
 
@@ -175,7 +175,7 @@ export default function MappingReview({ sessionId, onMappingConfirmed, onBack })
         {/* GST Schema Card */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
-            <h3 style={{ fontSize: '1.05rem', color: '#38bdf8' }}>GST Portal Export Schema</h3>
+            <h3 style={{ fontSize: '1.05rem', color: 'var(--brand-primary)' }}>GST Portal Export Schema</h3>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               {gstSchema ? `${gstSchema.mappings.length} columns detected` : ''}
             </span>
@@ -230,7 +230,7 @@ export default function MappingReview({ sessionId, onMappingConfirmed, onBack })
         {/* ERP Schema Card */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
-            <h3 style={{ fontSize: '1.05rem', color: '#818cf8' }}>ERP Invoices Register Schema</h3>
+            <h3 style={{ fontSize: '1.05rem', color: 'var(--brand-secondary)' }}>ERP Invoices Register Schema</h3>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               {erpSchema ? `${erpSchema.mappings.length} columns detected` : ''}
             </span>
@@ -297,12 +297,12 @@ export default function MappingReview({ sessionId, onMappingConfirmed, onBack })
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           {isValid ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#10b981', fontSize: '0.9rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--status-exact-text)', fontSize: '0.9rem' }}>
               <CheckCircle2 size={18} />
               <span>All mandatory canonical fields mapped for GST and ERP.</span>
             </div>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#f59e0b', fontSize: '0.9rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--status-partial-text)', fontSize: '0.9rem' }}>
               <AlertCircle size={18} />
               <span>
                 Missing mandatory fields:{' '}

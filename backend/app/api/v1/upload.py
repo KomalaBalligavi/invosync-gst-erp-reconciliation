@@ -66,3 +66,54 @@ async def upload_files(
         gst_file=gst_preview,
         erp_file=erp_preview
     )
+
+
+from fastapi.responses import FileResponse
+import os
+
+@router.get(
+    "/sample-files/{filename}",
+    summary="Download sample invoice reconciliation dataset files",
+    description="Download sample dataset files (erp_invoices.csv, erp-invoices.xlsx, gst_portal_sample.csv, gst_portal_sample.xlsx)"
+)
+async def download_sample_file(filename: str):
+    """Serves the generated sample dataset files to be downloaded from the frontend."""
+    current_dir = os.path.abspath(os.path.dirname(__file__))
+    sample_data_dir = None
+    for _ in range(5):
+        candidate = os.path.join(current_dir, "sample_data")
+        if os.path.isdir(candidate):
+            sample_data_dir = candidate
+            break
+        current_dir = os.path.dirname(current_dir)
+        
+    if not sample_data_dir:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Sample data directory not found."
+        )
+        
+    file_path = os.path.join(sample_data_dir, filename)
+    if not os.path.exists(file_path):
+        try:
+            from sample_data.generate_samples import generate_datasets
+            generate_datasets()
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Could not regenerate sample datasets: {str(e)}"
+            )
+            
+    if not os.path.exists(file_path):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Requested sample file '{filename}' does not exist."
+        )
+        
+    media_type = "text/csv" if filename.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    return FileResponse(
+        path=file_path,
+        filename=filename,
+        media_type=media_type
+    )
+

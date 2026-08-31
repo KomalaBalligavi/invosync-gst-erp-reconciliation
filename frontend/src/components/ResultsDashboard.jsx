@@ -70,17 +70,17 @@ export default function ResultsDashboard({ reconciliationData, sessionId }) {
       }}>
         {/* Exact Matches KPI */}
         <div className="card" style={{
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(30, 41, 59, 0.8) 100%)',
+          background: 'var(--status-exact-bg)',
           borderColor: 'var(--status-exact-border)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.825rem', color: 'var(--status-exact-text)', fontWeight: '600' }}>
               EXACT MATCHES (A)
             </span>
-            <CheckCircle2 size={20} color="#10b981" />
+            <CheckCircle2 size={20} color="var(--status-exact-text)" />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginTop: '0.75rem' }}>
-            <span style={{ fontSize: '2rem', fontWeight: '700', color: '#ffffff' }}>
+            <span style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text-primary)' }}>
               {summary.exact_matches_count || 0}
             </span>
             <span style={{ fontSize: '0.9rem', color: 'var(--status-exact-text)' }}>
@@ -94,17 +94,17 @@ export default function ResultsDashboard({ reconciliationData, sessionId }) {
 
         {/* Partial Matches KPI */}
         <div className="card" style={{
-          background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(30, 41, 59, 0.8) 100%)',
+          background: 'var(--status-partial-bg)',
           borderColor: 'var(--status-partial-border)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.825rem', color: 'var(--status-partial-text)', fontWeight: '600' }}>
               PARTIAL MATCHES (B)
             </span>
-            <AlertTriangle size={20} color="#f59e0b" />
+            <AlertTriangle size={20} color="var(--status-partial-text)" />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginTop: '0.75rem' }}>
-            <span style={{ fontSize: '2rem', fontWeight: '700', color: '#ffffff' }}>
+            <span style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text-primary)' }}>
               {summary.partial_matches_count || 0}
             </span>
             <span style={{ fontSize: '0.9rem', color: 'var(--status-partial-text)' }}>
@@ -118,17 +118,17 @@ export default function ResultsDashboard({ reconciliationData, sessionId }) {
 
         {/* Unmatched KPI */}
         <div className="card" style={{
-          background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(30, 41, 59, 0.8) 100%)',
+          background: 'var(--status-unmatched-bg)',
           borderColor: 'var(--status-unmatched-border)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.825rem', color: 'var(--status-unmatched-text)', fontWeight: '600' }}>
               UNMATCHED / DISCREPANCY (C)
             </span>
-            <FileQuestion size={20} color="#ef4444" />
+            <FileQuestion size={20} color="var(--status-unmatched-text)" />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginTop: '0.75rem' }}>
-            <span style={{ fontSize: '2rem', fontWeight: '700', color: '#ffffff' }}>
+            <span style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text-primary)' }}>
               {(summary.unmatched_gst_count || 0) + (summary.unmatched_erp_count || 0)}
             </span>
             <span style={{ fontSize: '0.9rem', color: 'var(--status-unmatched-text)' }}>
@@ -142,21 +142,21 @@ export default function ResultsDashboard({ reconciliationData, sessionId }) {
 
         {/* Financial Value Summary Card */}
         <div className="card" style={{
-          background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(30, 41, 59, 0.8) 100%)',
-          borderColor: 'rgba(14, 165, 233, 0.3)',
+          background: 'rgba(124, 82, 51, 0.05)',
+          borderColor: 'var(--border-subtle)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '0.825rem', color: '#38bdf8', fontWeight: '600' }}>
+            <span style={{ fontSize: '0.825rem', color: 'var(--brand-primary)', fontWeight: '600' }}>
               RECONCILED FINANCIAL VALUE
             </span>
-            <TrendingUp size={20} color="#0ea5e9" />
+            <TrendingUp size={20} color="var(--brand-primary)" />
           </div>
           <div style={{ marginTop: '0.75rem' }}>
-            <div style={{ fontSize: '1.25rem', fontWeight: '700', color: '#ffffff' }}>
+            <div style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--text-primary)' }}>
               ₹{parseFloat(summary.matched_value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
             </div>
             <p style={{ fontSize: '0.775rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
-              Discrepancy: <strong style={{ color: '#f87171' }}>₹{parseFloat(summary.discrepancy_value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
+              Discrepancy: <strong style={{ color: 'var(--status-unmatched-text)' }}>₹{parseFloat(summary.discrepancy_value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
             </p>
           </div>
         </div>
@@ -271,7 +271,7 @@ export default function ResultsDashboard({ reconciliationData, sessionId }) {
                       <div>
                         <span className="mono" style={{ fontWeight: '600' }}>{gst.invoice_number_raw}</span>
                         <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                          {gst.invoice_date} • <strong style={{ color: '#38bdf8' }}>₹{gstTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
+                          {gst.invoice_date} • <strong style={{ color: 'var(--brand-primary)' }}>₹{gstTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
                         </p>
                       </div>
                     ) : (
@@ -283,7 +283,7 @@ export default function ResultsDashboard({ reconciliationData, sessionId }) {
                       <div>
                         <span className="mono" style={{ fontWeight: '600' }}>{erp.invoice_number_raw}</span>
                         <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                          {erp.invoice_date} • <strong style={{ color: '#818cf8' }}>₹{erpTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
+                          {erp.invoice_date} • <strong style={{ color: 'var(--brand-secondary)' }}>₹{erpTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
                         </p>
                       </div>
                     ) : (
@@ -293,7 +293,7 @@ export default function ResultsDashboard({ reconciliationData, sessionId }) {
                   <td>
                     <span className="mono" style={{
                       fontWeight: '600',
-                      color: variance > 1.0 ? '#f87171' : (variance > 0 ? '#fbbf24' : '#34d399'),
+                      color: variance > 1.0 ? 'var(--status-unmatched-text)' : (variance > 0 ? 'var(--status-partial-text)' : 'var(--status-exact-text)'),
                     }}>
                       ₹{variance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </span>

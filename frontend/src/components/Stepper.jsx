@@ -67,15 +67,15 @@ export default function Stepper({ currentStep, onStepClick }) {
                 background: isCurrent
                   ? 'var(--brand-primary)'
                   : isCompleted
-                  ? '#10b981'
+                  ? 'var(--status-exact-text)'
                   : 'var(--bg-card)',
                 color: isCurrent || isCompleted ? '#ffffff' : 'var(--text-muted)',
                 border: isCurrent
-                  ? '2px solid #38bdf8'
+                  ? '2px solid var(--brand-primary)'
                   : isCompleted
-                  ? '2px solid #10b981'
+                  ? '2px solid var(--status-exact-text)'
                   : '2px solid var(--border-subtle)',
-                boxShadow: isCurrent ? '0 0 15px rgba(14, 165, 233, 0.4)' : 'none',
+                boxShadow: isCurrent ? 'var(--brand-glow)' : 'none',
                 transition: 'all 0.3s ease',
               }}>
                 <Icon size={18} />
