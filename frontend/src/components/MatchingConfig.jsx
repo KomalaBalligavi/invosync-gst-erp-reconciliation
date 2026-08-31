@@ -80,7 +80,7 @@ export default function MatchingConfig({ sessionId, onReconcileSuccess, onBack }
         </div>
 
         <span className="badge badge-ai" style={{ fontSize: '0.825rem', padding: '0.35rem 0.85rem' }}>
-          <Sparkles size={14} /> Model: Gemini 3.6 Flash
+          <Sparkles size={14} /> Model: Gemini 3.5 Flash
         </span>
       </div>
 

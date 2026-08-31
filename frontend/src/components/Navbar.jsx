@@ -39,7 +39,7 @@ export default function Navbar({ sessionId, currentStep, onReset }) {
                 InvoSync
               </span>
               <span className="badge badge-ai" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <Cpu size={12} /> Gemini 3.6 Flash Agentic Engine
+                <Cpu size={12} /> Gemini 3.5 Flash Agentic Engine
               </span>
             </div>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>

@@ -111,7 +111,7 @@ export default function MappingReview({ sessionId, onMappingConfirmed, onBack })
         <RefreshCw size={36} color="var(--brand-primary)" className="animate-pulse-glow" style={{ animation: 'spin 1.5s linear infinite' }} />
         <h3 style={{ marginTop: '1.25rem' }}>Google Gemini AI Analyzing Headers & Proposing Schema Mappings...</h3>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginTop: '0.5rem' }}>
-          Gemini 3.6 Flash is mapping GST Portal and ERP column headers to canonical invoice fields with zero heuristic fallback.
+          Gemini 3.5 Flash is mapping GST Portal and ERP column headers to canonical invoice fields with zero heuristic fallback.
         </p>
       </div>
     );
